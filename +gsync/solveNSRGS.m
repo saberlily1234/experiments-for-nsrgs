@@ -5,11 +5,14 @@ function [X, seconds] = solveNSRGS(A, M, X0, stepP, newtonSteps)
 %   X contains the resulting approximately orthogonal blocks. The timer
 %   covers the iteration loop.
 
-if nargin < 5
-    newtonSteps = 1;
+arguments
+    A
+    M
+    X0
+    stepP (1,1) {mustBeNumeric,mustBeFinite,mustBePositive}
+    newtonSteps (1,1) {mustBeNumeric,mustBeInteger,mustBePositive} = 1
 end
-validateattributes(newtonSteps, {'numeric'}, {'scalar','integer','positive','finite'});
-validateattributes(stepP, {'numeric'}, {'scalar','positive','finite'});
+
 n = size(M, 1);
 d = size(X0, 2);
 mu = 1 / n / stepP;

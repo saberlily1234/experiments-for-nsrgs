@@ -1,7 +1,5 @@
 # Experiments for Orthogonal Synchronization
 
-
-
 ## Synthetic data
 
 ```matlab

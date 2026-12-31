@@ -30,8 +30,7 @@ records = cell(options.Trials, 1);
 for t = 1:options.Trials
     [A, Z, M] = gsync.makeSynthetic(options.N, options.D, options.Sigma, options.P);
     result = gsync.compareMethods(A, Z, M, options.P, NewtonSteps=options.NewtonSteps, ...
-        IncludeRTR=options.IncludeRTR, RandomRTR=options.RandomRTR, ...
-        AccurateInit=(options.Sigma == 0));
+        IncludeRTR=options.IncludeRTR, RandomRTR=options.RandomRTR);
     row = result.summary;
     row.Trial = repmat(t, height(row), 1);
     row.InitialSeconds = repmat(result.initialSeconds, height(row), 1);

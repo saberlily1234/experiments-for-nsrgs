@@ -1,4 +1,4 @@
 function available = hasManopt()
-%HASMANOPT Check for the two Manopt functions used by RTR.
+%HASMANOPT Check whether the Manopt functions used by RTR are on the path.
 available = ~isempty(which('stiefelfactory')) && ~isempty(which('trustregions'));
 end

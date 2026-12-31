@@ -1,5 +1,5 @@
 function writeObj(result, method, filename)
-%WRITEOBJ Write the reconstructed fragments to a new OBJ file.
+%WRITEOBJ Export reconstructed fragments to a new OBJ file.
 %   scans.writeObj(r, "NS-RGS", "lucy_ns.obj") keeps a separate copy
 %   of each shared vertex for every fragment that contains it.
 
@@ -13,7 +13,7 @@ if fid < 0
 end
 closeFile = onCleanup(@() fclose(fid));
 
-% Local indices restart at 1 in each fragment. OBJ indices span the file.
+% Offset local fragment face indices to global OBJ vertex indices.
 offset = 0;
 for i = 1:numel(vertices)
     fprintf(fid, 'v %.12g %.12g %.12g\n', vertices{i}');

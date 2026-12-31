@@ -10,7 +10,6 @@ arguments
     Z
     M
     stepP
-    options.AccurateInit (1,1) logical = false
     options.NewtonSteps (1,1) double {mustBeInteger,mustBePositive} = 1
     options.IncludeRTR (1,1) logical = gsync.hasManopt()
     options.RandomRTR (1,1) logical = false
@@ -28,7 +27,7 @@ elseif max(conncomp(graph(M))) > 1
 end
 
 timer = tic;
-X0 = gsync.spectralInit(A, d, options.AccurateInit);
+X0 = gsync.spectralInit(A, d);
 result.initialSeconds = toc(timer);
 
 methods = ["GPM"; "NS-RGS"];

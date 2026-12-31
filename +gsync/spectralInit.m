@@ -1,26 +1,34 @@
-function X0 = spectralInit(A, d, accurate)
+function X0 = spectralInit(A, d)
 %SPECTRALINIT Form the initial estimate from the d leading eigenvectors of A.
-%   Each d-by-d block of X0 lies in O(d). Set accurate=true for repeated
-%   or closely spaced eigenvalues, where a loose eigs tolerance can miss
-%   a leading direction.
 
-if nargin < 3
-    accurate = false;
+nd = size(A, 1);
+[V, D, flag] = eigs(A, d, 'largestreal');
+if flag ~= 0
+    error('gsync:SpectralInit', 'Spectral initialization failed to converge.');
 end
-n = size(A, 1) / d;
-if accurate && size(A, 1) <= 1024
-    [basis, values] = eig(full(A), 'vector');
-    [~, indices] = maxk(values, d);
-    V = basis(:, indices);
-else
-    opts.maxit = 300;
-    if ~accurate
-        opts.tol = 1e-2;
+lambda = diag(D);
+tol = nd * eps(max(abs(lambda)));
+stream = RandStream('mt19937ar');
+for k = 1:d-1
+    [mu, i] = min(lambda);
+    if max(lambda) - mu <= tol
+        break
     end
-    [V, ~, flag] = eigs(A, d, 'largestreal', opts);
+
+    % Shift the selected eigenvalues to mu, leaving the orthogonal complement unchanged.
+    B = @(x) A*x - V*((lambda - mu) .* (V'*x));
+    opts.issym = true;
+    opts.v0 = randn(stream, nd, 1);
+    [v, theta, flag] = eigs(B, nd, 1, 'largestreal', opts);
     if flag ~= 0
-        error('gsync:SpectralInit', 'Spectral initialization failed to converge. Check the observation matrix and spectral gap.');
+        error('gsync:SpectralInit', 'The leading subspace check failed to converge.');
     end
+    if theta <= mu + tol
+        break
+    end
+    v = v - V*(V'*v);
+    V(:, i) = v / norm(v);
+    lambda(i) = theta;
 end
-X0 = gsync.projectBlocks(sqrt(n) * V);
+X0 = gsync.projectBlocks(sqrt(nd/d) * V);
 end

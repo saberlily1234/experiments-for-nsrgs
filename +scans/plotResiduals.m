@@ -1,5 +1,5 @@
 function fig = plotResiduals(result)
-%PLOTRESIDUALS Compare rotation residuals after global alignment.
+%PLOTRESIDUALS Plot rotation residuals after global alignment.
 %   Each histogram uses the same 20 bins. The title reports the mean
 %   squared residual over all fragments.
 
@@ -19,7 +19,7 @@ for k = 1:count
     title(ax, sprintf('%s     MSE = %.3e', ...
         result.summary.Algorithm(k), result.summary.MSE(k)));
 end
-% A given fragment count should have the same bar height in every panel.
+% Share the y-axis scale across all panels.
 linkaxes(axesList, 'y');
 xlabel(layout, 'Rotation residual (Frobenius norm)');
 end

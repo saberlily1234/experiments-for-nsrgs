@@ -4,10 +4,12 @@ function [Y, seconds] = solveRTR(A, X0, randomStart)
 %   argument to true for a random start. Each d-by-r block of Y has
 %   orthonormal rows. seconds sums the times reported by trustregions.
 
-if nargin < 3
-    randomStart = false;
+arguments
+    A
+    X0
+    randomStart (1,1) {mustBeA(randomStart,'logical')} = false
 end
-validateattributes(randomStart, {'logical'}, {'scalar'});
+
 [nd, d] = size(X0);
 n = nd / d;
 if d == 0 || n < 1 || mod(nd, d) ~= 0 || ~isequal(size(A), [nd, nd])

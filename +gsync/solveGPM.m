@@ -12,14 +12,13 @@ previous = inf;
 timer = tic;
 for iter = 1:100
     B = A * X;
-    % Check the loss before projecting so we can reuse A*X.
+    % Evaluate the loss before projection to reuse A*X.
     loss = constant - 2 * sum(dot(X, B));
     if iter > 1 && (loss <= 0 || abs(previous - loss) < 1e-8 * loss)
         break
     end
     previous = loss;
 
-    % The GPM benchmark times one SVD per block.
     for i = 1:n
         rows = (i-1)*d + (1:d);
         [U, ~, V] = svd(B(rows, :));
