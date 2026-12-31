@@ -1,6 +1,6 @@
 # Experiments for Orthogonal Synchronization
 
-Set the MATLAB current folder to the root of this repository. Both experiments compare GPM and NS-RGS. If [Manopt](https://github.com/NicolasBoumal/manopt) is on the MATLAB path, they also run the Riemannian trust-region solver (RTR).
+
 
 ## Synthetic data
 
